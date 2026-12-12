@@ -1,6 +1,5 @@
 local MAIN_URL = "https://githubusercontent.com"
 
-
 local SEAS = {
 	[2753915549] = true,
 	[4442272183] = true,
