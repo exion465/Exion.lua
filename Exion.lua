@@ -1,15 +1,21 @@
--- =========================================================================
--- BANANA CAT HUB - LOADER (BLOX FRUITS SEAS 1, 2 E 3)
--- =========================================================================
-local MAIN_URL = "https://raw.githubusercontent.com/SEU_USUARIO/SEU_REPOSITORIO/main/main.lua" -- <<< COLE SEU LINK RAW AQUI
+local MAIN_URL = "https://githubusercontent.com"
 
-local SEAS = { [2753915549] = true, [4442272183] = true, [7449423635] = true }
+local SEAS = {
+	[2753915549] = true,
+	[4442272183] = true,
+	[7449423635] = true
+}
+
 local StarterGui = game:GetService("StarterGui")
 local env = (typeof(getgenv) == "function" and getgenv()) or _G
 
 local function notify(msg)
 	pcall(function()
-		StarterGui:SetCore("SendNotification", { Title = "Banana Cat Hub", Text = msg, Duration = 4 })
+		StarterGui:SetCore("SendNotification", {
+			Title = "Banana Cat Hub",
+			Text = msg,
+			Duration = 4
+		})
 	end)
 end
 
@@ -28,10 +34,15 @@ notify("Carregando Banana Cat Hub...")
 
 local ok, err = pcall(function()
 	local src = game:HttpGet(MAIN_URL)
-	local fn = loadstring(src)
-	if type(fn) ~= "function" then
-		error("Falha ao compilar main.lua")
+	if not src or src == "" or src:find("404: Not Found") then
+		error("Arquivo nao encontrado no GitHub.")
 	end
+
+	local fn, compileErr = loadstring(src)
+	if type(fn) ~= "function" then
+		error("Falha ao compilar main.lua: " .. tostring(compileErr))
+	end
+
 	fn()
 end)
 
